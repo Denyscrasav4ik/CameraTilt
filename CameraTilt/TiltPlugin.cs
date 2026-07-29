@@ -6,7 +6,7 @@ using System.Runtime.CompilerServices;
 
 namespace CameraTilt
 {
-    [BepInPlugin("denyscrasav4ik.thedumbfactory.cameratilt", "Camera Tilt", "1.0.0")]
+    [BepInPlugin("denyscrasav4ik.thedumbfactory.cameratilt", "Camera Tilt", "1.0.1")]
     public class TiltPlugin : BaseUnityPlugin
     {
         internal static ConfigEntry<float>? TiltMultiplier;
@@ -66,7 +66,8 @@ namespace CameraTilt
             StrongBox<float> tiltBox = currentTilts.GetOrCreateValue(__instance);
             tiltBox.Value = Mathf.Lerp(tiltBox.Value, targetTilt, deltaTime * TiltPlugin.SmoothingSpeed!.Value);
 
-            __instance.SetBaseRotation(tiltBox.Value);
+            float baseRotation = __instance.Flipped ? 180f : 0f;
+            __instance.SetBaseRotation(baseRotation + tiltBox.Value);
         }
     }
 
